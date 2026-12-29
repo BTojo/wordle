@@ -16,7 +16,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 public class GameFinishedKafkaConsumer {
     @KafkaListener(
             topics = "${kafka.topics.game-finished.name}",
-            groupId = "${spring.kafka.consumer.group-id}"
+            groupId = "${spring.kafka.consumer.group-id}",
+            containerFactory = "gameFinishedKafkaListenerContainerFactory"
     )
     public void consume(GameFinishedEventDto event) {
         log.info("Получено событие о завершении игры: {}", event);
